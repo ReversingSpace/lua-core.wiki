@@ -18,6 +18,12 @@ Optimised variants shall be variants which are faster than their non-optimised v
 
 Debug variants shall be marked with `.dbg`.  They are typically incompatible with other tags that require speed or trimmed down constructions, and as such other variants (such as `.opt`) may be incompatible with them.
 
+### Test Scripts (`.test`)
+
+Test scripts shall be marked with `.test`.  These are scripts rather than implementations, designed to perform tests on the given file.
+
+Test scripts shall be associated with the file itself and treat the `source` file as root (thus if they include a file they should either use `.script`, or other relative pathing methods if they do not wish to use absolute inclusion).
+
 ### Virtual Machine specific code (`._<type>_`)
 
 Virtual Machine specific code shall use a special suffix.  This suffix type shall always come last, and uses the special marking because it is typically reserved from optimised variants, or variants which run significantly faster (or differently) on a given platform or architecture.  This is generally a rarity, but due to LuaJIT, and older projects (like Lua-LLVM), it can occur.
